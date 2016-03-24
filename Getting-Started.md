@@ -19,6 +19,6 @@ by their specificity (e.g. if you have an error route for a page like `page/(.*)
 should come after any other routes on `page`.
 5. Changes will not be saved until you click **Save Changes**. Do so to save your work.
 
-If your route is successfully matched to the user's URL, the action will be executed,
-and the page title and content will change in accordance with the `title` and `content`
-values provided by your action.
+If your route is successfully matched to the user's URL, and the URL isn't of an existing
+page, the action will be executed. The page title and content will change in accordance
+with the `title` and `content` values provided by your action.
