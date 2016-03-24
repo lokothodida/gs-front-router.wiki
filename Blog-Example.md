@@ -46,7 +46,7 @@ blog/archive/([0-9]{4})/([0-9]{2})
 <?php
 
 $year  = $args[0];
-$month = $args[0];
+$month = $args[1];
 
 return array(
   // Page Title
@@ -55,7 +55,10 @@ return array(
   // Page Content
   'content' => function($year, $month) {
     get_i18n_search_results(array(
-      'tags' => array('_special_blog', '_cre_' . $year . $month),
+      'tags' => array(
+        '_special_blog',
+        '_cre_' . $year . $month
+      ),
     ));
   }
 );
