@@ -1,3 +1,8 @@
+# Plugins Required
+* [i18n Search](http://get-simple.info/extend/plugin/i18n-search/82/)
+* [i18n Special Pages](http://get-simple.info/extend/plugin/i18n-special-pages/319/)
+
+# Outcome
 If you have set up a `catalog` Special Page type with the i18n Special Pages plugin
 (in conjunction with i18n Search). To ensure that the item IDs don't conflict with
 existing pages, you may wish to prefix your catalog item entries (e.g. `catalog-`).
@@ -15,11 +20,13 @@ catalog/*                     -> error page for catalog
 
 You can do this with the following routes:
 
-## Category
+# Category
+## Route
 ```
 catalog/category/([a-z0-9-]+)
 ```
 
+## Action
 ```html+php
 <?php
 
@@ -39,11 +46,13 @@ return array(
 );
 ```
 
-## Search Form
+# Search Form
+## Route
 ```
 catalog/search
 ```
 
+## Action
 ```html+php
 <?php
 
@@ -60,11 +69,13 @@ return array(
 );
 ```
 
-## Search Results
+# Search Results
+## Route
 ```
 catalog/search?words=(.*)
 ```
 
+## Action
 ```html+php
 <?php
 
@@ -81,11 +92,13 @@ return array(
 );
 ```
 
-## Error
+# Error
+## Route
 ```
 catalog/(.*)
 ```
 
+## Action
 ```html+php
 <?php
 
