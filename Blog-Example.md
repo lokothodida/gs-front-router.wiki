@@ -1,3 +1,8 @@
+# Plugins Required
+* [i18n Search](http://get-simple.info/extend/plugin/i18n-search/82/)
+* [i18n Special Pages](http://get-simple.info/extend/plugin/i18n-special-pages/319/)
+
+# Outcome
 If you have set up a `blog` Special Page type with the i18n Special Pages plugin
 (in conjunction with i18n Search), you may want to have the following URLs do the
 following actions:
@@ -10,11 +15,13 @@ blog/*               -> error page for blog
 
 You can do this with the following routes:
 
-### Year Archive
+# Year Archive
+## Route
 ```
 blog/archive/([0-9]{4})
 ```
 
+## Action
 ```html+php
 <?php
 
@@ -37,11 +44,13 @@ return array(
   }
 );
 ```
-### Month Archive
+# Month Archive
+## Route
 ```
 blog/archive/([0-9]{4})/([0-9]{2})
 ```
 
+## Action
 ```html+php
 <?php
 
@@ -64,11 +73,13 @@ return array(
 );
 ```
 
-### Error
+# Error
+## Route
 ```
 blog/(.*)
 ```
 
+## Action
 ```html+php
 <?php
 
