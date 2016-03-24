@@ -11,11 +11,11 @@ structure of your catalog. Furthermore, you may want to show all items from a sp
 category, or the results of a search:
 
 ```
-catalog/category/$category    -> show items from $category
-catalog/item/$item            -> show item with id catalog-$item
-catalog/search                -> show search page for catalog
-catalog/search?words=$query   -> show search results for a given $query
-catalog/*                     -> error page for catalog
+catalog/category/$category                 -> show items from $category
+catalog/item/$item                         -> show item with id catalog-$item
+catalog/search                             -> show search page for catalog
+catalog/search?words=$query&order=$order   -> show search results for a given $query in $order
+catalog/*                                  -> error page for catalog
 ```
 
 You can do this with the following routes:
@@ -62,9 +62,20 @@ return array(
 
   // Page Content
   'content' => function() {
-    get_i18n_search_form(array(
-      'slug' => 'catalog/search'
-    ));
+    // Display search form
+    // Provides a 'words' text field and an 'order' dropdown selector
+    ?>
+    <form method="get" action="/catalog/search">
+      <input type="text" name="words" placeholder="Search here..."/>
+      
+      <select name="order">
+        <option value="1">ASC</option>
+        <option value="1">DESC</option>
+      </select>
+
+      <input type="submit" value="Go"/>
+    </form>
+    <?php
   }
 );
 ```
@@ -72,21 +83,41 @@ return array(
 # Search Results
 ## Route
 ```
-catalog/search?words=(.*)
+catalog/search\?words=(.*)\&order=([01])
 ```
 
 ## Action
 ```html+php
 <?php
 
+// Decode the URL query
+$words = urldecode($args[0]);
+$order = ($args[1] == '1' ? '+' : '-') . 'pubDate';
+
 return array(
   // Page Title
-  'title'   => 'Catalog Search "' . $args[0] . '"',
+  'title'   => 'Catalog Search for "' . $words . '"',
 
   // Page Content
-  'content' => function($words) {
+  'content' => function($query, $ord) use ($words, $order) { // import $words and $order into function
+    // Show search from with values populated from search
+    ?>
+    <form method="get" action="/catalog/search">
+      <input type="text" name="words" value="<?php echo $words; ?>" placeholder="Search here..."/>
+      
+      <select name="order">
+        <option value="1" <?php echo ($ord)  ? 'selected' : null; ?>>ASC</option>
+        <option value="0" <?php echo (!$ord) ? 'selected' : null; ?>>DESC</option>
+      </select>
+
+      <input type="submit" value="Go"/>
+    </form>
+    <?php
+    // Show the search results
     get_i18n_search_results(array(
       'words' => $words,
+      'order' => $order  // last updated
+      'max'   => 999,    // all available entries
     ));
   }
 );
