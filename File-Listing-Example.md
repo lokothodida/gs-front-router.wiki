@@ -25,6 +25,8 @@ return array(
     $folders  = glob($dir . '*/');
     $files    = glob($dir . '*.*');
 
+    echo '<ul class="files">';
+
     // Display "Up one level" link ...
     $parent = dirname($dir) . '/';
     
@@ -45,6 +47,8 @@ return array(
       $file = basename($file);
       echo '<li><a href="/data/uploads/' . $path . $file . '">' . $file  . '</a></li>';
     }
+
+    echo '</ul>';
   }
 );
 ```
