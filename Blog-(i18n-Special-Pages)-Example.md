@@ -25,21 +25,22 @@ blog/archive/([0-9]{4})
 ```html+php
 <?php
 
-$year = $args[0];
-
 return array(
   // Page Title
-  'title'   => 'Blog Entries from ' . $year,
+  'title'   => 'Blog entries from ' . $args[0],
 
   // Page Content
   'content' => function($year) {
     get_i18n_search_results(array(
-      'tags' => array(      // search for tags corresponding to
-        '_special_blog',    // special blog pages
-        '_cre_' . $year,    // created in $year
+      'tags' => array(       // search for tags corresponding to
+        '_special_blog',     // special blog pages
+        '_cre_' . $year,     // created in $year
         // More information about tag searching here:
         // http://mvlcek.bplaced.net/get-simple/i18nsearch
       ),
+      'order'     => '-creDate', // latest entry first
+      'max'       => 999,        // show all entries
+      'NOT_FOUND' => 'No blog entries from ' . $year . ' found.',
     ));
   }
 );
@@ -54,12 +55,9 @@ blog/archive/([0-9]{4})/([0-9]{2})
 ```html+php
 <?php
 
-$year  = $args[0];
-$month = $args[1];
-
 return array(
   // Page Title
-  'title'   => 'Blog Entries from ' . $year . '/' . $month,
+  'title'   => 'Blog entries from ' . $args[0] . '/' . $args[1],
 
   // Page Content
   'content' => function($year, $month) {
@@ -68,6 +66,9 @@ return array(
         '_special_blog',
         '_cre_' . $year . $month
       ),
+      'order'     => '-creDate',
+      'max'       => 999,
+      'NOT_FOUND' => 'No blog entries from ' . $year . '/' . $month . ' found',
     ));
   }
 );
@@ -76,7 +77,7 @@ return array(
 # Error
 ## Route
 ```
-blog/(.*)
+blog/(.+)
 ```
 
 ## Action
@@ -85,7 +86,7 @@ blog/(.*)
 
 return array(
   // Page Title
-  'title'   => 'Blog entry not found!',
+  'title'   => 'Blog page not found!',
 
   // Page Content
   'content' => function($url) {
