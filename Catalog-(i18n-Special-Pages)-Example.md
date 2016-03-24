@@ -70,7 +70,7 @@ return array(
       
       <select name="order">
         <option value="1">ASC</option>
-        <option value="1">DESC</option>
+        <option value="0">DESC</option>
       </select>
 
       <input type="submit" value="Go"/>
