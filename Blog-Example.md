@@ -1,9 +1,10 @@
-If you have set up a `blog` Special Page type with the Special Pages plugin, you
-may want to have the following URLs do the follwing actions:
+If you have set up a `blog` Special Page type with the i18n Special Pages plugin
+(in conjunction with i18n Search), you may want to have the following URLs do the
+following actions:
 
 ```
 blog/archive/yyyy    -> show blog entries from the year yyyy
-blog/archive/yyyy/mm -> show blog entries from the month mmm in year yyyy
+blog/archive/yyyy/mm -> show blog entries from the month mm in year yyyy
 blog/*               -> error page for blog
 ```
 
@@ -26,7 +27,12 @@ return array(
   // Page Content
   'content' => function($year) {
     get_i18n_search_results(array(
-      'tags' => array('_special_blog', '_cre_' . $year),
+      'tags' => array(      // search for tags corresponding to
+        '_special_blog',    // special blog pages
+        '_cre_' . $year,    // created in $year
+        // More information about tag searching here:
+        // http://mvlcek.bplaced.net/get-simple/i18nsearch
+      ),
     ));
   }
 );
@@ -69,10 +75,8 @@ return array(
 
   // Page Content
   'content' => function($url) {
-    ?>
-    <p>Sorry, the url <?php echo $url; ?> is not a valid page in this blog!</p>
-    <p><a href="/blog">Back</a></p>
-    <?php
+    echo '<p>Sorry, the url ' . $url . ' is not a valid page in this blog!</p>';
+    echo '<p><a href="/blog">Back</a></p>';
   }
 );
 ```
