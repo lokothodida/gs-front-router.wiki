@@ -1,16 +1,12 @@
 # Actions/Hooks
-## `front-route`
-Called when the front router is gathering the routes.
+| Hook ID | Description | Support |
+|---|---|---|
+|`front-route`| Called when front router is collection routes (saved and registered) | 0.1+ |
 
-```php
-add_action('front-route', function() {
-  // Currently getting the routes...
-});
-```
-
+# Methods
 ### `addFrontRoute(string $route, function $action)`
 Adds a front route with a given `$route` and `$action`. Use with the `front-route` hook
-to add the route.
+during plugin registration to register the route.
 
 ```php
 // your_plugin.php
