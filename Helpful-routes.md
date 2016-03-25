@@ -1,6 +1,9 @@
 Below are some common routing patterns that you may find useful.
 
 # Slugs
+Slugs are strings consisting of lowercase characters, `-` and integers. These are commonly
+used for ids of different datatypes. Matching this type of string with a regular expression is straightforward:
+
 ## Route
 ```
 path/to/something/([a-z0-9-z]+)
@@ -19,6 +22,10 @@ return array(
 ```
 
 # GET parameters
+You might want to have a URL with specific query parameters, e.g. `search?page=2&order=1`.
+Matching on this with a regular expression requires you to specify each query parameter, and
+escape the special characters (e.g. `?` and `&`).
+
 ## Route
 ```
 path/to/something\?param1=(.*)
@@ -36,7 +43,31 @@ return array(
 );
 ```
 
+## Route
+```
+path/to/something\?words=(.*)\&order=(.*)
+```
+
+## Action
+```php
+<?php
+
+return array(
+  'title' => /* */,
+  'content' => function($words, $order) {
+    // Page is path/to/something?words=$words&order=$order
+  }
+);
+```
+
 # Error Pages
+You may want to have error pages for specific page types. For example, if a user isn't
+on a valid page on your blog, you may want such a page to show a custom error message with
+a link back to the main blog page.
+
+This is easy to do by matching a wildcard to the main URL of your blog, and having this
+route come after any other routes on the blog.
+
 ## Route
 ```
 path/to/something/(.*)
@@ -48,8 +79,9 @@ path/to/something/(.*)
 
 return array(
   'title' => /* */,
-  'content' => function($url) {
+  'content' => function($errorURL) {
     // Wildcard matches everything off of path/to/something/
+    // i.e. path/to/something/$errorURL was not matched by any other route
   }
 );
 ```
