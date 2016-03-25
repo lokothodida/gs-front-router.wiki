@@ -46,6 +46,27 @@ return array(
 );
 ```
 
+# Item
+## Route
+```
+catalog/item/([a-z0-9-]+)
+```
+
+## Action
+```php
+<?php
+
+$slug = 'catalog-' . $args[0];
+
+return array(
+  'title'   => returnPageField($slug, 'title'),
+  'content' => function() use ($slug) {
+    // Do whatever displaying you'd like for the item
+    getPageContent($slug);
+  }
+);
+```
+
 # Search Form
 ## Route
 ```
