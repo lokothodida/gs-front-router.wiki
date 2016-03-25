@@ -1,9 +1,21 @@
-Front Router can be invoked from other plugins without explicitly saving a route.
-
-Plugins can register routes from their registration file. Use `add_action` to register
-the route accordingly:
+# Actions/Hooks
+## `front-route`
+Called when the front router is gathering the routes.
 
 ```php
+add_action('front-route', function() {
+  // Currently getting the routes...
+});
+```
+
+### `addFrontRoute(string $route, function $action)`
+Adds a front route with a given `$route` and `$action`. Use with the `front-route` hook
+to add the route.
+
+```php
+// your_plugin.php
+
+// ...
 register_plugin(
   /* */
 );
