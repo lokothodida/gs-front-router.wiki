@@ -6,7 +6,7 @@ used for ids of different datatypes. Matching this type of string with a regular
 
 ## Route
 ```
-path/to/something/([a-z0-9-z]+)
+path/to/something/([a-z0-9-]+)
 ```
 
 ## Action
