@@ -40,3 +40,5 @@ If they are not enabled, they will go through:
 ```
 SITEURL/index.php?id=your/route/here
 ```
+
+Ensure that if you are putting any URLs on your site, you have the necessary prefix (i.e. if pretty URLs are disabled, ensure that you have `index.php?id=` before the URL).
