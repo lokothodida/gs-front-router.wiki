@@ -28,4 +28,15 @@ If your route is successfully matched to the user's URL, and the URL isn't of an
 page, the action will be executed. The page title and content will change in accordance
 with the `title` and `content` values provided by your action.
 
+# Pretty URLs (v0.3+)
+If you have pretty URLs enabled on your site, your routes will go through:
 
+```
+SITEURL/your/route/here
+```
+
+If they are not enabled, they will go through:
+
+```
+SITEURL/index.php?id=your/route/here
+```
