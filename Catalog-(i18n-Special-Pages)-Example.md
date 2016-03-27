@@ -11,6 +11,7 @@ structure of your catalog. Furthermore, you may want to show all items from a sp
 category, or the results of a search:
 
 ```
+catalog                                    -> show the available categories in the catalog
 catalog/category/$category                 -> show items from $category
 catalog/item/$item                         -> show item with id catalog-$item
 catalog/search                             -> show search page for catalog
@@ -20,6 +21,36 @@ catalog/*                                  -> error page for catalog
 
 You can do this with the following routes:
 
+# Main page
+## Route
+```
+catalog
+```
+
+## Action
+```php
+<?php
+
+<?php
+  
+return array(
+  'title'   => 'Catalog',
+  'content' => function() {
+    // Modified from morvy's example
+    // http://get-simple.info/forums/showthread.php?tid=7132
+    $settings = getXML(GSDATAOTHERPATH . 'i18n_special_catalog.xml');
+    $categoryIndex = 0; // set this to the index of your 'category' field
+    
+    echo '<ul>';
+    
+    foreach ($settings->fields->item[$categoryIndex]->option as $category) {
+      echo '<li><a href="/catalog/category/' . clean_url($category) . '">' . $category . '</a></li>';
+    }
+    
+    echo '</ul>';
+  }
+);
+```
 # Category
 ## Route
 ```
