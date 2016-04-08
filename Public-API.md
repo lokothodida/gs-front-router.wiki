@@ -1,7 +1,7 @@
 # Actions/Hooks
 | Hook ID | Description | Support |
 |---|---|---|
-|`front-route`| Called when front router is collection routes (saved and registered) | 0.1+ |
+|`front-route`| Called when front router is running through the routes (saved and registered) | 0.1+ |
 
 # Methods
 ### `addFrontRoute(string $route, function $action)`
