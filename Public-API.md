@@ -35,5 +35,7 @@ add_action('front-route', 'addFrontRoute', array(
 ));
 ```
 
-You can write lightweight (read: single file) plugins whose job is only to set up the routes for functionality existing on your installation (e.g. tying together functionality for a specific
+You can write lightweight (read: [single file](https://github.com/lokothodida/gs-front-router/tree/master/front_router/examples)) plugins whose job is only to set up the routes for functionality existing on your installation (e.g. tying together functionality for a specific
 configuration of plugins).
+
+See [Action Options](Action-Options) for more information about the properties that actions can have.
