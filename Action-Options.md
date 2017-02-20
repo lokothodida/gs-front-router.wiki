@@ -1,3 +1,4 @@
+# Actions
 Actions are functions that return an array of information. This information will modify the page's content in the event of a successful route match. For example:
 
 ```php
@@ -46,3 +47,19 @@ return array(
 * **Optional**
 
 The template file for the active theme, which renders the rest of the page. This defaults to `template.php`.
+
+# REST
+
+The following properties are to be used for RESTful API services. These will completely overwrite the original page's HTML output (draft for v0.5.0). 
+
+## `type`
+* **Type**: `string`
+* **Optional**
+
+Specify the output type of your API's endpoint (e.g. `json`).
+
+## `method`
+* **Type**: `string`
+* **Optional**
+
+Specify the response type (e.g. `get`, `post`). If the response type does not match this, the route will fail.
