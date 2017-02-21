@@ -14,7 +14,7 @@ return array(
 );
 ```
 
-# Options
+# Basic Router Options
 ## `title`
 * **Type**: `string`
 * **Optional**
@@ -51,7 +51,7 @@ return array(
 
 The template file for the active theme, which renders the rest of the page. This defaults to `template.php`.
 
-# REST
+# REST API Options
 
 The following properties are to be used for RESTful API services. These will completely overwrite the original page's HTML output (*draft for v0.5.0*). 
 
