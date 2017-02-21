@@ -50,16 +50,89 @@ The template file for the active theme, which renders the rest of the page. This
 
 # REST
 
-The following properties are to be used for RESTful API services. These will completely overwrite the original page's HTML output (draft for v0.5.0). 
+The following properties are to be used for RESTful API services. These will completely overwrite the original page's HTML output (*draft for v0.5.0*). 
+
+## `content`
+* **Type**: `function`
+* **Mandatory**
+* **Since**: v0.5.0
+
+The `content` for RESTful services must `return` their data, rather than `echo` it. The data should be the kind that can be transformed into the corresponding `type` (described below). This usually means returning an `array` or an `object`.
+
+```php
+// Route
+api/v1/item/([a-z0-9-]+)
+
+// Action
+<?php
+
+return array(
+  'type'    => 'json', // Formats the output as JSON
+  'content' => function($slug) {
+    // Assuming there are functions for getting item data...
+    $success = item_exists($slug);
+
+    if ($success) {
+      $item = get_item($slug);
+    } else {
+      $item = null;
+    }
+
+    // Result object data
+    $result = array(
+      'version' => '1.0',
+      'item'    => $item,
+      'success' => $success,
+    );
+
+    // Return the data - the plugin will transform it into a valid JSON
+    return $result;
+  }
+);
+```
 
 ## `type`
 * **Type**: `string`
-* **Optional**
+* **Mandatory** if you want the route to be a RESTful endpoint
+* **Since**: v0.5.0
 
-Specify the output type of your API's endpoint (e.g. `json`).
+Specify the output type of your API's endpoint (`json` or `xml`).
+
+If you use `xml`:
+
+* If you want an XML node to have attributes, then have a key for that node called `@attributes`:
+
+    ```php
+    /// Produces XML: <item name="Item 1" price="£3.99">
+    $result = array(
+      'item' => array(
+        '@attributes' => array(
+          'name'  => 'Item 1',
+          'price' => '£3.99',
+        )
+      ),
+    );
+    ```
+
+* If you want to have multiple nodes with the same name, the data should be passed as an array:
+
+    ```php
+    // Produces XML:
+    //   <item>Item 1</item>
+    //   <item>Item 2</item>
+    //   <item>Item 3</item>
+    $result = array(
+      'item' => array(
+        'Item 1',
+        'Item 2',
+        'Item 3',
+      )
+    );
+    ```
 
 ## `method`
 * **Type**: `string`
 * **Optional**
+* **Since**: v0.5.0
 
-Specify the response type (e.g. `get`, `post`). If the response type does not match this, the route will fail.
+Specify the response type (e.g. `get`, `post`). If the response type does not match this, the route will fail. Leave empty to match any response type.
