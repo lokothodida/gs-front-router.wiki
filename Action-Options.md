@@ -18,12 +18,14 @@ return array(
 ## `title`
 * **Type**: `string`
 * **Optional**
+* **Since**: `v0.1`
 
 The page title. If it matches an existing page it will use that title. Otherwise it will have the 404 error title.
 
 ## `content`
 * **Type**: `string|function`
 * **Mandatory**
+* **Since**: `v0.1`
 
 The content to be displayed. If it is a string, the page content will just be the string. If it is a function, the router will execute the function, and pass the matched strings as arguments. The `echo`ed output will be buffered into a string and used for the new page content.
 
@@ -45,6 +47,7 @@ return array(
 ## `template`
 * **Type**: `string`
 * **Optional**
+* **Since**: `v0.4.2`
 
 The template file for the active theme, which renders the rest of the page. This defaults to `template.php`.
 
@@ -55,7 +58,7 @@ The following properties are to be used for RESTful API services. These will com
 ## `content`
 * **Type**: `function`
 * **Mandatory**
-* **Since**: v0.5.0
+* **Since**: `v0.5.0`
 
 The `content` for RESTful services must `return` their data, rather than `echo` it. The data should be the kind that can be transformed into the corresponding `type` (described below). This usually means returning an `array` or an `object`.
 
@@ -94,7 +97,7 @@ return array(
 ## `type`
 * **Type**: `string`
 * **Mandatory** if you want the route to be a RESTful endpoint
-* **Since**: v0.5.0
+* **Since**: `v0.5.0`
 
 Specify the output type of your API's endpoint (`json` or `xml`).
 
@@ -133,6 +136,6 @@ If you use `xml`:
 ## `method`
 * **Type**: `string`
 * **Optional**
-* **Since**: v0.5.0
+* **Since**: `v0.5.0`
 
 Specify the response type (e.g. `get`, `post`). If the response type does not match this, the route will fail. Leave empty to match any response type.
