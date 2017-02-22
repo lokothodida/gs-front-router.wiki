@@ -21,14 +21,16 @@ return array(
 );
 ```
 
-# GET parameters
-You might want to have a URL with specific query parameters, e.g. `search?page=2&order=1`.
+# ~~GET parameters~~ (DEPRECATED since `v0.4.1`)
+URL query parameters are no longer included in route matching. Fetch these parameters directly from the `$_GET` variable in your route's action.
+
+~~You might want to have a URL with specific query parameters, e.g. `search?page=2&order=1`.
 Matching on this with a regular expression requires you to specify each query parameter, and
-escape the special characters (e.g. `?` and `&`).
+escape the special characters (e.g. `?` and `&`).~~
 
 ## Route
 ```
-path/to/something\?param1=(.*)
+path/to/something\?param1=(.*)   -- DEPRECATED
 ```
 
 ## Action
@@ -45,7 +47,7 @@ return array(
 
 ## Route
 ```
-path/to/something\?words=(.*)\&order=(.*)
+path/to/something\?words=(.*)\&order=(.*) -- DEPRECATED
 ```
 
 ## Action
@@ -66,7 +68,7 @@ on a valid page on your blog, you may want such a page to show a custom error me
 a link back to the main blog page.
 
 This is easy to do by matching a wildcard to the main URL of your blog, and having this
-route come after any other routes on the blog.
+route come *after* any other routes on the blog.
 
 ## Route
 ```
