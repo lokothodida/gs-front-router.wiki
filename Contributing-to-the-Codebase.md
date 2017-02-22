@@ -1,10 +1,11 @@
 GetSimple Front Router is Open Source. If you wish to contribute with:
 
 * Bug fixes
-* Translations
+* Langauge translations
 * New features
+* Suggestions
 
-These are all appreciated (within reason).
+These are all appreciated!
 
 ## Submission
 1. Fork the repository over to your own account.
