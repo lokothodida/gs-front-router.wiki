@@ -12,7 +12,7 @@
     regular expression where forward slashes shouldn't be escaped, e.g. `page/(.*)`) and
     an action (which dictates what to do when the route is successful). The action should
     return an `array` with a `title (string)` and a `content (function)`, where `content`
-    is parameterised by the matches on the route. See [Action Options](Action-Options) for more details.
+    is parameterised by the matches on the route. See the [API](Public-API#basic-action-options) for more details.
   * Within the scope of your action code is an array called `$args` which has the matched
     results of the URL. For example, if routing to `another/page/([a-z0-9-]+)`, and
     the URL is `another/page/100-is-a-number`, `$args[0] == '100-is-a-number'`.
