@@ -40,7 +40,7 @@ $ git reset --hard         // overwrites local master branch with files from rem
 
 ## Code guidelines
 * **Spaces** are used for indentation as opposed to tabs.
-* *Adding* to the existing API (within reason) is acceptable. *Changing* the existing API is undesirable, unless there is an imperative to do so (i.e. a major security fix that cannot otherwise be implemented without those changes). On the whole, the general use of *GS Custom Menu* (from the end-user's perspective) should not change, even if 'under-the-hood' the codebase is completely revamped between releases.
+* *Adding* to the existing API (within reason) is acceptable. *Changing* the existing API is undesirable, unless there is an imperative to do so (i.e. a major security fix that cannot otherwise be implemented without those changes). On the whole, the general use of *GS Front Router* (from a GetSimple administrator's perspective) should not change, even if 'under-the-hood' the codebase is completely revamped between releases.
 * Provide documentation in the code for any new methods or variables introduced
 * Comment on any and all logic which may not be explicitly clear. Where possible, verbose variable/method names are welcome.
 * Avoid non-descriptive names for variables/methods unless they are for short control structures (e.g. `$i` for `for` or `while` loops).
